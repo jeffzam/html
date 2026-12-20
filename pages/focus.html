@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Timer</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 140%, #ed9469, #195976 46%, #07284c 90%);
+      color: #fffcf4;
+      font: 16px system-ui, sans-serif;
+    }
+    main { padding: 18px 0 }
+    p { margin: 0; letter-spacing: .12em }
+    button, select {
+      font: inherit;
+      border-radius: 32px;
+      padding: 12px 22px;
+      background: #0c2e50b0;
+      border: 1px solid #fff9;
+      color: inherit;
+      cursor: pointer;
+    }
+    select { margin-top: 20px; background: #0c2e50; padding: 8px 14px }
+    #toggle { min-width: 112px; background: #fffaf0; color: #102f49; margin-right: 8px }
+    #clock { font: min(23vw, 29vh) Georgia, serif; margin: 12px 0 24px; font-variant-numeric: tabular-nums }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Ready to focus?</p>
+    <div id="clock" role="timer">25:00</div>
+    <button id="toggle">Start</button><button id="reset">Reset</button>
+    <div>
+      <select aria-label="Session length">
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="25" selected>25 minutes</option>
+        <option value="45">45 minutes</option>
+      </select>
+    </div>
+  </main>
+  <script>
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") parent.postMessage("close-page", "*");
+    });
+    const lengthMenu = document.querySelector("select");
+    const toggle = document.getElementById("toggle");
+    const message = document.getElementById("status");
+    let timer, deadline, remaining;
+
+    function display() {
+      const seconds = Math.ceil(remaining / 1000);
+      const pad = number => String(number).padStart(2, "0");
+      document.getElementById("clock").textContent = pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
+    }
+
+    function stop(status) {
+      clearInterval(timer);
+      timer = null;
+      message.textContent = status;
+      toggle.textContent = remaining && remaining < lengthMenu.value * 60000 ? "Resume" : "Start";
+      lengthMenu.disabled = false;
+    }
+
+    function reset() {
+      remaining = lengthMenu.value * 60000;
+      stop("Ready to focus?");
+      display();
+    }
+
+    function tick() {
+      remaining = Math.max(0, deadline - Date.now());
+      display();
+      if (!remaining) stop("Time for a break!");
+    }
+
+    toggle.onclick = () => {
+      if (timer) {
+        tick();
+        if (remaining) stop("Paused");
+        return;
+      }
+      if (!remaining) reset();
+      deadline = Date.now() + remaining;
+      timer = setInterval(tick, 250);
+      toggle.textContent = "Pause";
+      message.textContent = "Focus time";
+      lengthMenu.disabled = true;
+    };
+    document.getElementById("reset").onclick = reset;
+    lengthMenu.onchange = reset;
+    reset();
+  </script>
+</body>
+</html>

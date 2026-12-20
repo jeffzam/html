@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Palette</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: #edece3;
+      color: #102f49;
+      font: 16px system-ui, sans-serif;
+    }
+    header, label, #palette, #palette div { display: flex; align-items: center; justify-content: center }
+    header { gap: 20px; padding: 24px 12px; flex-wrap: wrap }
+    label { gap: 10px }
+    input { cursor: pointer; border: 0; padding: 0; background: none; width: 48px; height: 44px }
+    button { font: inherit; background: #102f49; color: white; border: none; border-radius: 30px; padding: 10px 24px; cursor: pointer }
+    #palette { align-items: stretch }
+    #palette div { flex: 1; min-height: 60px; font: 500 16px monospace; user-select: all }
+    @media (max-width: 540px) {
+      #palette { flex-direction: column }
+      header { gap: 10px; padding: 14px 8px }
+      button { padding: 10px 16px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <label>Base color <input type="color" value="#20699c"></label>
+    <button>Shuffle</button>
+  </header>
+  <main id="palette"></main>
+  <script>
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") parent.postMessage("close-page", "*");
+    });
+    const input = document.querySelector("input");
+    const palette = document.getElementById("palette");
+    function generate() {
+      const base = input.value.slice(1).match(/../g).map(pair => parseInt(pair, 16));
+      palette.replaceChildren();
+      for (const shift of [-.65, -.32, 0, .38, .76]) {
+        const rgb = base.map(value => Math.round(value * (1 - Math.abs(shift)) + 255 * Math.max(0, shift)));
+        const hex = "#" + rgb.map(c => c.toString(16).padStart(2, "0")).join("").toUpperCase();
+        const [r, g, b] = rgb.map(c => c <= 10 ? c / 3294.6 : ((c / 255 + .055) / 1.055) ** 2.4);
+        const swatch = document.createElement("div");
+        swatch.style.backgroundColor = hex;
+        swatch.style.color = .2126 * r + .7152 * g + .0722 * b > .179 ? "black" : "white";
+        swatch.textContent = hex;
+        palette.append(swatch);
+      }
+    }
+    input.oninput = generate;
+    document.querySelector("button").onclick = () => {
+      input.value = "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0");
+      generate();
+    };
+    generate();
+  </script>
+</body>
+</html>

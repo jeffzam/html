@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <title>Wayfinder — A world of links to explore</title>
+  <meta name="description" content="A personal collection of websites and little interactive projects. Browse the pictures or search for something to explore.">
+  <link rel="icon" href="images/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="links.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="compass" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17" stroke-width="1.25"/>
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M24 0 27.5 16.5 38 10 31.5 20.5 48 24 31.5 27.5 38 38 27.5 31.5 24 48 20.5 31.5 10 38 16.5 27.5 0 24 16.5 20.5 10 10 20.5 16.5ZM24 15 21.5 21.5 15 24 21.5 26.5 24 33 26.5 26.5 33 24 26.5 21.5Z"/>
+    </symbol>
+  </svg>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="images/portrait.webp">
+        <img class="landscape" src="images/alpine.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <header>
+        <a class="brand" href="#home"><svg aria-hidden="true"><use href="#compass"/></svg>Wayfinder</a>
+        <nav aria-label="Main" id="nav">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#collection">Collection</a>
+          <button type="button" id="about">About</button>
+        </nav>
+        <button id="find" aria-label="Search collection"><svg aria-hidden="true"><use href="#search-icon"/></svg><span>Search</span></button>
+        <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+      </header>
+      <h1 id="headline"><span>a world of links to</span>explore.</h1>
+      <a class="browse" href="#collection">Browse collection
+        <span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </section>
+
+    <section id="collection" aria-labelledby="collection-title">
+      <div class="toolbar">
+        <h2 id="collection-title">The collection</h2>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg>
+          <input id="query" type="search" placeholder="Search links" aria-label="Search links">
+        </label>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by type">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="web" aria-pressed="false">Websites</button>
+        <button data-filter="html" aria-pressed="false">HTML pages</button>
+      </div>
+      <p class="sr-only" id="count" role="status"></p>
+      <div id="grid"></div>
+      <div id="empty" hidden>
+        <p>No links found.</p>
+        <button>Show all links</button>
+      </div>
+      <noscript>Enable JavaScript to browse this collection.</noscript>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><svg aria-hidden="true"><use href="#compass"/></svg>Wayfinder</a>
+    <a class="top" href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="info" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <svg class="mark" aria-hidden="true"><use href="#compass"/></svg>
+    <h2 id="about-title">About Wayfinder</h2>
+    <p>Wayfinder is my shelf of bookmarks and small projects. Some take you across the globe or into the night sky. Others give you a tool to try right here.</p>
+    <p>Pick a picture to explore. Websites open in a new tab, and HTML pages open here.</p>
+    <a href="#collection">Browse collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="page-title">
+    <form method="dialog">
+      <h2 id="page-title"></h2>
+      <button aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
