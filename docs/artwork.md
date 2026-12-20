@@ -18,9 +18,9 @@ Each image used this shared opening prompt followed by its own subject.
 
 Full bleed 3:2 horizontal landscape editorial illustration for a beautiful website thumbnail. No text, no writing, no marks, no border. Lush contemporary hand-painted travel poster style, rich vivid colors, elegant strong composition and clearly defined large silhouettes, slightly irregular painterly edges, gouache brushwork with lovely subtle texture and screenprinted grain. Magical warm light.
 
-### [radio.webp](../images/radio.webp)
+### [eco-quest-malta.webp](../images/eco-quest-malta.webp)
 
-A large lovely midcentury red orange transistor radio with little silver antenna sitting on a coastal picnic table surrounded by wildflowers looking out over a blue Mediterranean sea, with cypress trees, headland and puffy pale clouds in the distance. The radio dominates at center.
+A joyful Maltese ecological adventure. A close-up of a charming traditional Maltese luzzu wooden fishing boat with a cobalt blue hull, bold yellow red and green stripes and a painted eye at the bow, on sparkling turquoise blue water. A bright yellow fishing net and a small potted green seedling with two bright leaves sit inside the boat. Behind, the sunlit honey limestone houses and red church dome of Marsaxlokk Harbour, summer sky, seagulls. Prickly pear cactus and yellow flowers frame the lower corners. The colorful boat is the main focal point.
 
 ### [focus.webp](../images/focus.webp)
 
@@ -30,14 +30,14 @@ Close up view of a beautiful glass hourglass with golden sand on a chestnut wood
 
 A white domed observatory with a telescope extending from its slit silhouetted on a hill against a deep purple and cobalt star filled night sky and milky way with a single shooting star. Soft pink glow on the horizon, dark layered mountains, dreamy and awe inspiring.
 
-### [museum.webp](../images/museum.webp)
+### [tal-merca.webp](../images/tal-merca.webp)
 
-The majestic neoclassical stone facade and broad front steps of the Metropolitan Museum of Art in New York, grand columns and arches, afternoon sunlight through autumn trees with orange leaves, teal sky. Architecture only, empty steps. No people, no statues.
+The welcoming front of a little Maltese grocery shop in honey limestone with a bold striped red and cream canvas awning, teal painted wooden door, glass windows filled with jars and loaves of bread and abundant crates of colourful oranges, lemons, greens and tomatoes. In foreground on the left a large cute smiling paper grocery bag mascot full of a baguette, a tomato and leafy greens, with tiny red sneakers, raising one cheerful waving hand beside a little red shopping trolley. Festive, sunny, endearing children's book illustration. No signage.
 
 ### [colors.webp](../images/colors.webp)
 
 A painter's wooden kidney-shaped palette dotted with thick vivid daubs of colorful paint and two beautiful paint brushes on a lovely pale mint turquoise painted table, dramatic diagonal shadows, close up overhead composition. Gorgeous contrasting colors.
 
-### [earth.webp](../images/earth.webp)
+### [maths-medieval-mdina.webp](../images/maths-medieval-mdina.webp)
 
-A stunning close-up of the curved blue green Earth from space with large, detailed swirling wisps of white clouds and teal and emerald land, luminous turquoise atmosphere. Blackish indigo starry space and rising golden sun in top right. Quiet sense of wonder.
+A sweeping aerial view of the honey-gold walled citadel of Mdina, Malta, at sunset, on its hill with majestic cathedral dome flanked by twin bell towers, tightly packed honey limestone roofs, ramparts and towers, sunlit patchwork fields beyond. A magnificent small dark petrol blue dragon seen from behind in the lower foreground with pointed horns and both big graceful wings soaring towards the city. Center the city above the dragon. Coral and apricot sunset clouds and glowing sun. A sense of magical adventure, epic storybook art.

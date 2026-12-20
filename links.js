@@ -1,10 +1,10 @@
 // Add entries in the order you want them shown. Choose one of url, page or html.
 const links = [
   {
-    title: "Radio Garden",
-    image: "images/radio.webp",
-    description: "Tune in to live radio stations around the world.",
-    url: "https://radio.garden/"
+    title: "Eco Quest Malta",
+    image: "images/eco-quest-malta.webp",
+    description: "Steer a luzzu, collect litter and help keep Malta’s seas clean.",
+    url: "https://cosmic-macaron-5c407d.netlify.app/"
   },
   {
     title: "Focus Timer",
@@ -19,10 +19,10 @@ const links = [
     url: "https://stellarium.com/sky/"
   },
   {
-    title: "The Met Collection",
-    image: "images/museum.webp",
-    description: "Browse art from the Metropolitan Museum of Art.",
-    url: "https://www.metmuseum.org/art/collection"
+    title: "Tal-Merca",
+    image: "images/tal-merca.webp",
+    description: "Practise Maltese as you shop for groceries and ask about prices.",
+    url: "https://stirring-pony-075cc6.netlify.app/"
   },
   {
     title: "Color Palette",
@@ -31,9 +31,9 @@ const links = [
     page: "pages/colors.html"
   },
   {
-    title: "Google Earth",
-    image: "images/earth.webp",
-    description: "Fly over cities, mountains and coastlines in 3D.",
-    url: "https://earth.google.com/web/"
+    title: "Maths Medieval Mdina",
+    image: "images/maths-medieval-mdina.webp",
+    description: "Solve maths puzzles to put Mdina’s history back in order.",
+    url: "https://idyllic-dasik-e04d14.netlify.app/"
   }
 ];
